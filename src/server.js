@@ -4,10 +4,13 @@ import { db } from "./config/db.js";
 import { favoritesTable } from "./db/schema.js";
 import { eq } from "drizzle-orm";
 import { json } from "drizzle-orm/gel-core";
+import job from "./config/cron.js";
 const app = express();
-const PORT = ENV.PORT || 8001;
+const PORT = ENV.PORT || 5001;
 
 app.use(express.json());
+
+if(ENV.NODE_ENV === "production") job.start();
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({ success: true });
